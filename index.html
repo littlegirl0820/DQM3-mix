@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DQM3 配合ルート</title>
+    <link rel="stylesheet" href="assets/dqm3-sprites.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Dragon Quest Monsters 3</p>
+        <h1>DQM3 配合ルート</h1>
+      </div>
+      <div class="status-strip" id="statusStrip">データ読込中</div>
+    </header>
+
+    <main class="app-shell">
+      <aside class="control-panel" aria-label="条件">
+        <section class="control-section">
+          <div class="section-title">
+            <h2>作りたいモンスター</h2>
+          </div>
+          <input id="targetFilter" class="text-input" type="search" autocomplete="off" placeholder="名前で絞り込み" />
+          <select id="targetSelect" class="select-input"></select>
+        </section>
+
+        <section class="control-section">
+          <div class="section-title">
+            <h2>進捗</h2>
+          </div>
+          <div class="button-grid" id="presetButtons">
+            <button type="button" data-preset="base">人間界</button>
+            <button type="button" data-preset="lower">初級</button>
+            <button type="button" data-preset="middle">中級</button>
+            <button type="button" data-preset="upper">上級</button>
+            <button type="button" data-preset="all">全エリア</button>
+            <button type="button" data-preset="none">解除</button>
+          </div>
+          <div id="locationGroups" class="location-groups"></div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-title">
+            <h2>手持ち</h2>
+            <button id="clearOwnedButton" class="small-button" type="button">クリア</button>
+          </div>
+          <input id="ownedFilter" class="text-input" type="search" autocomplete="off" placeholder="手持ちに追加" />
+          <select id="ownedSelect" class="select-input"></select>
+          <button id="addOwnedButton" class="wide-button" type="button">追加</button>
+          <div id="ownedChips" class="chip-list"></div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-title">
+            <h2>探索条件</h2>
+          </div>
+          <label class="check-row">
+            <input id="resolveRequirements" type="checkbox" checked />
+            <span>系統ランク条件を具体化</span>
+          </label>
+          <label class="check-row">
+            <input id="includeMiniBosses" type="checkbox" />
+            <span>大型/ボス枠も含める</span>
+          </label>
+        </section>
+      </aside>
+
+      <section class="result-panel" aria-label="配合ルート">
+        <div class="summary-grid" id="summaryGrid"></div>
+        <div class="result-toolbar">
+          <div>
+            <h2 id="resultTitle">配合ツリー</h2>
+            <p id="resultMeta" class="muted"></p>
+          </div>
+          <div class="toolbar-actions">
+            <button id="expandAllButton" type="button">展開</button>
+            <button id="collapseAllButton" type="button">折畳</button>
+          </div>
+        </div>
+        <div class="leaf-panel" id="leafPanel"></div>
+        <div id="tree" class="tree"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Data: MetalKid/Databases (MIT)</span>
+      <span>Images: MetalKid DQM3 sprite sheet</span>
+    </footer>
+
+    <script type="module" src="src/ui.js"></script>
+  </body>
+</html>
